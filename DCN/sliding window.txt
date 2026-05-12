@@ -1,0 +1,91 @@
+#include <iostream>
+using namespace std;
+
+void goBackN(int n, int w) {
+
+    cout << "\n--- Go Back N Protocol ---\n";
+
+    for (int i = 0; i < n; i++) {
+
+        cout << "Sending Frame " << i << endl;
+
+        // Simulate frame loss
+        if (i == 2) {
+
+            cout << "Frame " << i << " Lost\n";
+            cout << "Resending from Frame " << i << endl;
+
+            for (int j = i; j < n; j++) {
+                cout << "Resending Frame " << j << endl;
+            }
+
+            return;
+        }
+
+        cout << "ACK Received for Frame "
+             << i << endl;
+    }
+}
+
+void selectiveRepeat(int n, int w) {
+
+    cout << "\n--- Selective Repeat Protocol ---\n";
+
+    for (int i = 0; i < n; i++) {
+
+        cout << "Sending Frame " << i << endl;
+
+        // Simulate frame loss
+        if (i == 2) {
+
+            cout << "Frame " << i << " Lost\n";
+            cout << "Resending Only Frame "
+                 << i << endl;
+            cout << "ACK Received for Frame "
+                 << i << endl;
+        }
+        else {
+
+            cout << "ACK Received for Frame "
+                 << i << endl;
+        }
+    }
+}
+
+int main() {
+
+    int n, w, ch;
+
+    while (true) {
+
+        cout << "\n1. Go Back N";
+        cout << "\n2. Selective Repeat";
+        cout << "\n0. Exit";
+
+        cout << "\nEnter Choice: ";
+        cin >> ch;
+
+        if (ch == 0) {
+
+            cout << "Program Ended\n";
+            break;
+        }
+
+        cout << "Enter Number of Frames: ";
+        cin >> n;
+
+        cout << "Enter Window Size: ";
+        cin >> w;
+
+        if (ch == 1)
+            goBackN(n, w);
+
+        else if (ch == 2)
+            selectiveRepeat(n, w);
+
+        else
+            cout << "Invalid Choice\n";
+    }
+
+    return 0;
+}

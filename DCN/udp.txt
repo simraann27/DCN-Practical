@@ -1,0 +1,35 @@
+# Receiver Program
+
+import socket
+
+s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+
+s.bind(("localhost", 5000))
+
+print("Waiting for file...")
+
+data, addr = s.recvfrom(1024)
+
+file = open("received.txt", "wb")
+
+file.write(data)
+file.close()
+
+print("File received")
+s.close()
+
+# Sender Program
+
+import socket
+
+s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+
+file = open("test.txt", "rb")
+
+data = file.read()
+
+s.sendto(data, ("localhost", 5000))
+
+print("File sent")
+file.close()
+s.close()

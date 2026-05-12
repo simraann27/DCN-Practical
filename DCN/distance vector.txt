@@ -1,0 +1,99 @@
+#include <iostream>
+using namespace std;
+
+#define INF 999
+
+int main() {
+
+    int n, g[10][10], d[10], ch;
+
+    cout << "Enter nodes: ";
+    cin >> n;
+
+    cout << "Enter matrix:\n";
+
+    for(int i=0;i<n;i++)
+        for(int j=0;j<n;j++)
+            cin >> g[i][j];
+
+    while(true) {
+
+        cout << "\n1.Distance Vector";
+        cout << "\n2.Link State";
+        cout << "\n3.Exit";
+
+        cout << "\nChoice: ";
+        cin >> ch;
+
+        if(ch==3)
+            break;
+
+        for(int i=0;i<n;i++)
+            d[i]=g[0][i];
+
+        // Distance Vector
+        if(ch==1) {
+
+            for(int k=0;k<n-1;k++)
+                for(int i=0;i<n;i++)
+                    for(int j=0;j<n;j++)
+                        if(d[j]>
+                           d[i]+g[i][j])
+
+                            d[j]=
+                            d[i]+g[i][j];
+
+            cout << "\nDistance Vector:\n";
+        }
+
+        // Link State
+        else if(ch==2) {
+
+            int v[10]={0};
+
+            v[0]=1;
+
+            for(int k=0;k<n-1;k++) {
+
+                int min=INF,u;
+
+                for(int i=0;i<n;i++)
+
+                    if(!v[i] &&
+                       d[i]<min) {
+
+                        min=d[i];
+                        u=i;
+                    }
+
+                v[u]=1;
+
+                for(int i=0;i<n;i++)
+
+                    if(!v[i] &&
+                       d[i]>
+                       d[u]+g[u][i])
+
+                        d[i]=
+                        d[u]+g[u][i];
+            }
+
+            cout << "\nLink State:\n";
+        }
+
+        else {
+
+            cout << "Invalid";
+            continue;
+        }
+
+        for(int i=0;i<n;i++)
+            cout << "0 to "
+                 << i
+                 << " = "
+                 << d[i]
+                 << endl;
+    }
+
+    return 0;
+}
